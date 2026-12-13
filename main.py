@@ -1,19 +1,17 @@
 import os
 
 LINE = (
-    "Sorry, at 8:04 Mrs. Chen, 94, was renewing her vows to her husband's urn "
-    "in my only driveway for the third time this year; reversing before "
-    "'I do' felt like a second divorce."
+    "Sorry—at 8:04 the funeral home left Grandma's ashes on my porch by "
+    "mistake, and the courier refused to take her back until I signed "
+    "'received in good condition.'"
 )
 
 
 def main():
-    assert "\n" not in LINE and 1 <= len(LINE) <= 200
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(LINE + "\n")
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(LINE + "\n")
 
 
 if __name__ == "__main__":
